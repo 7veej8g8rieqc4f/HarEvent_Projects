@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HarEvent – Find Event Vendors Near You</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="index.html" class="logo">
+        <span class="logo__icon"><i class="fas fa-calendar-star"></i></span>
+        <span class="logo__text">Har<span>Event</span></span>
+      </a>
+      <nav class="nav" id="nav">
+        <a href="#" class="nav__link">Home</a>
+        <a href="#vendors" class="nav__link">Vendors</a>
+        <a href="#categories" class="nav__link">Categories</a>
+        <a href="#" class="nav__link">Blog</a>
+        <a href="#" class="nav__link">Contact</a>
+      </nav>
+      <div class="header__search">
+        <input type="text" id="headerSearch" placeholder="Search vendors…" autocomplete="off" />
+        <button onclick="handleHeaderSearch()"><i class="fas fa-search"></i></button>
+        <ul class="search-dropdown" id="searchDropdown"></ul>
+      </div>
+      <div class="header__auth">
+        <a href="login.html?role=customer" class="btn btn--outline btn--sm">Login as Customer</a>
+        <a href="login.html?role=vendor" class="btn btn--primary btn--sm">Login as Vendor</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-nav" id="mobileNav">
+      <a href="#">Home</a>
+      <a href="#vendors">Vendors</a>
+      <a href="#categories">Categories</a>
+      <a href="#">Blog</a>
+      <a href="#">Contact</a>
+      <div class="mobile-nav__auth">
+        <a href="login.html?role=customer" class="btn btn--outline btn--sm">Login as Customer</a>
+        <a href="login.html?role=vendor" class="btn btn--primary btn--sm">Login as Vendor</a>
+      </div>
+    </div>
+  </header>
+  <section class="hero">
+    <div class="hero__overlay"></div>
+    <div class="container hero__content">
+      <p class="hero__badge"><i class="fas fa-star"></i> India's #1 Event Vendor Platform</p>
+      <h1 class="hero__title">Find the Perfect<br /><span>Vendors</span> for Your Event</h1>
+      <p class="hero__sub">Discover trusted caterers, decorators, photographers & more across 50+ cities</p>
+      <div class="search-box">
+        <div class="search-box__field">
+          <label><i class="fas fa-calendar-alt"></i> Event Type</label>
+          <select id="filterEvent">
+            <option value="">All Events</option>
+            <option value="Wedding">Wedding</option>
+            <option value="Birthday">Birthday</option>
+            <option value="Corporate">Corporate</option>
+            <option value="Sangeet">Sangeet</option>
+            <option value="Engagement">Engagement</option>
+            <option value="Anniversary">Anniversary</option>
+          </select>
+        </div>
+        <div class="search-box__divider"></div>
+        <div class="search-box__field">
+          <label><i class="fas fa-store"></i> Vendor Type</label>
+          <select id="filterCategory">
+            <option value="">All Vendors</option>
+            <option value="Venues">Venues</option>
+            <option value="Photography">Photography</option>
+            <option value="Catering">Catering</option>
+            <option value="Decoration">Decoration</option>
+            <option value="Makeup & Beauty">Makeup & Beauty</option>
+            <option value="DJ & Music">DJ & Music</option>
+            <option value="Videography">Videography</option>
+            <option value="Event Planner">Event Planner</option>
+          </select>
+        </div>
+        <div class="search-box__divider"></div>
+        <div class="search-box__field">
+          <label><i class="fas fa-map-marker-alt"></i> City</label>
+          <select id="filterCity">
+            <option value="">All Cities</option>
+            <option value="Mumbai">Mumbai</option>
+            <option value="Delhi">Delhi</option>
+            <option value="Bangalore">Bangalore</option>
+            <option value="Jaipur">Jaipur</option>
+            <option value="Chennai">Chennai</option>
+            <option value="Hyderabad">Hyderabad</option>
+            <option value="Pune">Pune</option>
+            <option value="Kolkata">Kolkata</option>
+            <option value="Lucknow">Lucknow</option>
+            <option value="Surat">Surat</option>
+          </select>
+        </div>
+        <button class="search-box__btn" onclick="applyFilters()">
+          <i class="fas fa-search"></i> Search
+        </button>
+      </div>
+      <div class="hero__stats">
+        <div class="stat"><span id="statVendors">1200+</span><p>Vendors</p></div>
+        <div class="stat__divider"></div>
+        <div class="stat"><span id="statCities">50+</span><p>Cities</p></div>
+        <div class="stat__divider"></div>
+        <div class="stat"><span id="statCategories">25+</span><p>Categories</p></div>
+        <div class="stat__divider"></div>
+        <div class="stat"><span id="statEvents">5000+</span><p>Events Done</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="categories" id="categories">
+    <div class="container">
+      <div class="section-header">
+        <h2>Browse by <span>Category</span></h2>
+        <p>Find vendors for every part of your event</p>
+      </div>
+      <div class="categories__grid">
+        <div class="cat-card" onclick="filterByCategory('Venues')">
+          <div class="cat-card__icon" style="background:#fff0e6"><i class="fas fa-building" style="color:#ff6b35"></i></div>
+          <span>Venues</span>
+        </div>
+        <div class="cat-card" onclick="filterByCategory('Photography')">
+          <div class="cat-card__icon" style="background:#e8f4ff"><i class="fas fa-camera" style="color:#1e88e5"></i></div>
+          <span>Photography</span>
+        </div>
+        <div class="cat-card" onclick="filterByCategory('Catering')">
+          <div class="cat-card__icon" style="background:#e8ffe8"><i class="fas fa-utensils" style="color:#43a047"></i></div>
+          <span>Catering</span>
+        </div>
+        <div class="cat-card" onclick="filterByCategory('Decoration')">
+          <div class="cat-card__icon" style="background:#fce4ec"><i class="fas fa-seedling" style="color:#e91e63"></i></div>
+          <span>Decoration</span>
+        </div>
+        <div class="cat-card" onclick="filterByCategory('Makeup & Beauty')">
+          <div class="cat-card__icon" style="background:#f3e5f5"><i class="fas fa-spa" style="color:#9c27b0"></i></div>
+          <span>Makeup</span>
+        </div>
+        <div class="cat-card" onclick="filterByCategory('DJ & Music')">
+          <div class="cat-card__icon" style="background:#e0f7fa"><i class="fas fa-music" style="color:#0097a7"></i></div>
+          <span>DJ & Music</span>
+        </div>
+        <div class="cat-card" onclick="filterByCategory('Videography')">
+          <div class="cat-card__icon" style="background:#fff3e0"><i class="fas fa-video" style="color:#fb8c00"></i></div>
+          <span>Videography</span>
+        </div>
+        <div class="cat-card" onclick="filterByCategory('Event Planner')">
+          <div class="cat-card__icon" style="background:#e8eaf6"><i class="fas fa-clipboard-list" style="color:#3f51b5"></i></div>
+          <span>Event Planner</span>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="top-vendors">
+    <div class="container">
+      <div class="section-header section-header--row">
+        <div>
+          <h2>Top <span>Featured</span> Vendors</h2>
+          <p>Handpicked professionals trusted by thousands</p>
+        </div>
+        <button class="btn btn--outline" onclick="clearFilters()">View All</button>
+      </div>
+      <div class="scroll-track" id="topVendorTrack">
+      </div>
+    </div>
+  </section>
+  <section class="vendors-section" id="vendors">
+    <div class="container">
+      <div class="vendors-section__header">
+        <div>
+          <h2>All <span>Vendors</span></h2>
+          <p id="vendorCount" class="vendor-count">Showing all vendors</p>
+        </div>
+        <div class="vendors-section__controls">
+          <input type="text" id="inlineSearch" placeholder="Search by name…" oninput="handleInlineSearch()" />
+          <select id="sortSelect" onchange="handleSort()">
+            <option value="">Sort by</option>
+            <option value="rating">Top Rated</option>
+            <option value="reviews">Most Reviewed</option>
+            <option value="name">Name A–Z</option>
+          </select>
+        </div>
+      </div>
+      <div id="activeFilters" class="active-filters"></div>
+      <div class="vendors-grid" id="vendorsGrid">
+      </div>
+
+      <div id="loadingState" class="state-msg" style="display:none">
+        <i class="fas fa-spinner fa-spin"></i> Loading vendors…
+      </div>
+      <div id="emptyState" class="state-msg" style="display:none">
+        <i class="fas fa-search-minus"></i>
+        <p>No vendors found. Try adjusting your filters.</p>
+        <button class="btn btn--primary" onclick="clearFilters()">Clear Filters</button>
+      </div>
+    </div>
+  </section>
+  <section class="why-us">
+    <div class="container">
+      <div class="section-header">
+        <h2>Why Choose <span>HarEvent</span>?</h2>
+        <p>Everything you need to plan the perfect event</p>
+      </div>
+      <div class="why-us__grid">
+        <div class="why-card">
+          <i class="fas fa-shield-alt"></i>
+          <h3>Verified Vendors</h3>
+          <p>Every vendor is background-checked and verified before listing.</p>
+        </div>
+        <div class="why-card">
+          <i class="fas fa-rupee-sign"></i>
+          <h3>Best Prices</h3>
+          <p>Compare quotes from multiple vendors and choose what fits your budget.</p>
+        </div>
+        <div class="why-card">
+          <i class="fas fa-headset"></i>
+          <h3>24/7 Support</h3>
+          <p>Our team is always available to help you plan stress-free.</p>
+        </div>
+        <div class="why-card">
+          <i class="fas fa-star"></i>
+          <h3>Genuine Reviews</h3>
+          <p>Read honest reviews from real customers before you decide.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__col">
+        <div class="logo logo--white">
+          <span class="logo__icon"><i class="fas fa-calendar-star"></i></span>
+          <span class="logo__text">Har<span>Event</span></span>
+        </div>
+        <p>India's most trusted platform to find, compare, and book event vendors.</p>
+        <div class="footer__social">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="footer__col">
+        <h4>Quick Links</h4>
+        <a href="#">About Us</a>
+        <a href="#">List Your Business</a>
+        <a href="#">Blog</a>
+        <a href="#">Careers</a>
+        <a href="#">Contact</a>
+      </div>
+      <div class="footer__col">
+        <h4>Categories</h4>
+        <a href="#">Venues</a>
+        <a href="#">Photography</a>
+        <a href="#">Catering</a>
+        <a href="#">Decoration</a>
+        <a href="#">Makeup & Beauty</a>
+      </div>
+      <div class="footer__col">
+        <h4>Contact Us</h4>
+        <p><i class="fas fa-map-marker-alt"></i> Mumbai, Maharashtra, India</p>
+        <p><i class="fas fa-phone"></i> +91 98765 43210</p>
+        <p><i class="fas fa-envelope"></i> hello@harevent.in</p>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>&copy; 2024 HarEvent. All rights reserved.</p>
+    </div>
+  </footer>
+  <a
+    href="https://wa.me/919876543210?text=Hi%2C%20I%20need%20help%20finding%20vendors%20for%20my%20event!"
+    class="whatsapp-btn"
+    target="_blank"
+    rel="noopener noreferrer"
+    title="Chat with us on WhatsApp"
+  >
+    <i class="fab fa-whatsapp"></i>
+    <span>Need Help?</span>
+  </a>
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModal()">
+    <div class="modal" onclick="event.stopPropagation()">
+      <button class="modal__close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

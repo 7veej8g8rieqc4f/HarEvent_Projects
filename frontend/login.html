@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login – HarEvent</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="login-page">
+  <a href="index.html" class="back-home"><i class="fas fa-arrow-left"></i> Back to Home</a>
+  <div class="login-container">
+    <div class="login-panel login-panel--left" id="leftPanel">
+      <div class="login-panel__content">
+        <div class="logo logo--white">
+          <span class="logo__icon"><i class="fas fa-calendar-star"></i></span>
+          <span class="logo__text">Har<span>Event</span></span>
+        </div>
+        <h2 id="panelTitle">Welcome Back!</h2>
+        <p id="panelSub">India's most trusted event vendor platform. Find, compare, and book vendors for your perfect event.</p>
+        <div class="login-panel__features">
+          <div><i class="fas fa-check-circle"></i> 1200+ verified vendors</div>
+          <div><i class="fas fa-check-circle"></i> 50+ cities covered</div>
+          <div><i class="fas fa-check-circle"></i> Free to browse & contact</div>
+        </div>
+      </div>
+    </div>
+    <div class="login-panel login-panel--right">
+      <div class="login-form-wrap">
+        <div class="role-tabs">
+          <button class="role-tab" id="tabCustomer" onclick="switchRole('customer')">
+            <i class="fas fa-user"></i> Customer
+          </button>
+          <button class="role-tab" id="tabVendor" onclick="switchRole('vendor')">
+            <i class="fas fa-store"></i> Vendor
+          </button>
+        </div>
+        <h3 id="formTitle">Sign In</h3>
+        <p id="formSub" class="form-sub">New here? <a href="#" onclick="toggleMode()">Create an account</a></p>
+        <div id="loginAlert" class="login-alert" style="display:none"></div>
+        <form id="loginForm" onsubmit="handleLogin(event)" novalidate>
+          <!-- Vendor-only: Business Name -->
+          <div class="form-group" id="businessNameGroup" style="display:none">
+            <label for="businessName"><i class="fas fa-building"></i> Business Name</label>
+            <input type="text" id="businessName" placeholder="Your business name" />
+          </div>
+
+          <div class="form-group">
+            <label for="email"><i class="fas fa-envelope"></i> Email Address</label>
+            <input type="email" id="email" placeholder="you@example.com" required />
+            <span class="field-error" id="emailError"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="password"><i class="fas fa-lock"></i> Password</label>
+            <div class="password-wrap">
+              <input type="password" id="password" placeholder="Enter your password" required />
+              <button type="button" class="toggle-pass" onclick="togglePassword()">
+                <i class="fas fa-eye" id="eyeIcon"></i>
+              </button>
+            </div>
+            <span class="field-error" id="passError"></span>
+          </div>
+          <div class="form-group" id="confirmGroup" style="display:none">
+            <label for="confirmPass"><i class="fas fa-lock"></i> Confirm Password</label>
+            <div class="password-wrap">
+              <input type="password" id="confirmPass" placeholder="Re-enter your password" />
+            </div>
+            <span class="field-error" id="confirmError"></span>
+          </div>
+          <div class="form-row" id="rememberRow">
+            <label class="checkbox-label">
+              <input type="checkbox" id="remember" /> Remember me
+            </label>
+            <a href="#" class="forgot-link">Forgot password?</a>
+          </div>
+          <button type="submit" class="btn btn--primary btn--full" id="submitBtn">
+            <span id="submitText">Sign In</span>
+            <i class="fas fa-arrow-right"></i>
+          </button>
+          <div class="divider"><span>or continue with</span></div>
+          <div class="social-login">
+            <button type="button" class="social-btn social-btn--google" onclick="socialLogin('Google')">
+              <i class="fab fa-google"></i> Google
+            </button>
+            <button type="button" class="social-btn social-btn--fb" onclick="socialLogin('Facebook')">
+              <i class="fab fa-facebook-f"></i> Facebook
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+  <script src="js/login.js"></script>
+</body>
+</html>
